@@ -1,8 +1,15 @@
 // Functions related to the options UI (accessed via options.html)
 function makeExpandable(titleId, indicatorId, bodyId) {
-  document.getElementById(titleId).addEventListener("mousedown", (evt) => {
-    const bodyElt = document.getElementById(bodyId);
-    const visElt = document.getElementById(indicatorId);
+  // AAG: also reachable and operable from the keyboard (Tab, Enter, Space).
+  const titleElt = document.getElementById(titleId);
+  const bodyElt = document.getElementById(bodyId);
+  const visElt = document.getElementById(indicatorId);
+  titleElt.setAttribute("role", "button");
+  titleElt.tabIndex = 0;
+  titleElt.setAttribute("aria-controls", bodyId);
+  titleElt.setAttribute("aria-expanded", String(bodyElt.style.display !== "none"));
+  visElt.setAttribute("aria-hidden", "true");
+  const toggle = () => {
     if (bodyElt.style.display === "none") {
       bodyElt.style.display = "block";
       visElt.textContent = "-";
@@ -10,8 +17,19 @@ function makeExpandable(titleId, indicatorId, bodyId) {
       bodyElt.style.display = "none";
       visElt.textContent = "+";
     }
+    titleElt.setAttribute("aria-expanded", String(bodyElt.style.display !== "none"));
+  };
+  titleElt.addEventListener("click", toggle);
+  titleElt.addEventListener("keydown", (evt) => {
+    if (evt.key === "Enter" || evt.key === " ") {
+      evt.preventDefault();
+      toggle();
+    }
   });
 }
+
+// AAG: status colours that read well in light and dark themes.
+const AAG_STATUS_COLOURS = { green: "var(--ok)", red: "var(--danger)" };
 
 const SLOptions = {
   checkboxGroups: {},
@@ -89,6 +107,7 @@ const SLOptions = {
       // Generate a dropdown menu for time units
       const unitSelect = document.createElement("select");
       unitSelect.id = "gracePeriodUnits";
+      unitSelect.setAttribute("aria-label", delayStr.trim());
 
       const mopt = document.createElement("option");
       mopt.value = "gracePeriodMinutes";
@@ -367,7 +386,7 @@ const SLOptions = {
     }
     const checkmark = document.createElement("span");
     checkmark.textContent = String.fromCharCode(0x2714);
-    checkmark.style.color = color;
+    checkmark.style.color = AAG_STATUS_COLOURS[color] || color;
     checkmark.className = "success_icon";
 
     const p = element.parentNode;
@@ -387,7 +406,7 @@ const SLOptions = {
     }
     const marker = document.createElement("span");
     marker.textContent = String.fromCharCode(0x2718);
-    marker.style.color = color;
+    marker.style.color = AAG_STATUS_COLOURS[color] || color;
     marker.className = "success_icon";
 
     const p = element.parentNode;
@@ -575,7 +594,7 @@ const SLOptions = {
       const confirmPrompt = document.createElement("span");
       confirmPrompt.textContent = browser.i18n.getMessage("AreYouSure");
       confirmPrompt.style.fontWeight = "bold";
-      confirmPrompt.style.color = "red";
+      confirmPrompt.style.color = "var(--danger)";
       confirmPrompt.style.display = "inline";
       confirmPrompt.style.margin = "0 0.5em";
       confDiv.appendChild(confirmPrompt);
