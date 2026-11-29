@@ -10,36 +10,60 @@
       Hebrew in the markup is only the fallback before the script runs.
     -->
     <style>
+      /* Colours follow Thunderbird's light/dark theme (prefers-color-scheme) and the
+         AAG Design System tokens (accent, text, borders, status). */
       :root {
         color-scheme: light dark;
-        --bg: #f4f5f8;
+        --bg: #f4f6f9;
         --card: #ffffff;
-        --text: #1b1f27;
-        --muted: #5e6675;
-        --line: #d9dce3;
-        --accent: #1f5fd6;
+        --text: #191f28;
+        --muted: #4f5b6e;
+        --line: #d6dde6;
+        --accent: #2a55d4;
         --accent-text: #ffffff;
-        --chip: #e9eef9;
+        --link: #2a55d4;
+        --focus: #2a55d4;
+        --chip: #e8eefb;
         --chip-text: #1f3f86;
-        --chip-hover: #d7e2fa;
+        --chip-hover: #d5e0f8;
         --field: #ffffff;
+        --disabled: #7a8496;
+        --ok: #166637;
+        --danger: #9e1f1f;
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #1e2027;
-          --card: #2a2d36;
-          --text: #eceef3;
-          --muted: #a4abb8;
-          --line: #3d414c;
-          --accent: #5b8def;
-          --accent-text: #0e1626;
-          --chip: #343947;
+          --bg: #191f28;
+          --card: #212833;
+          --text: #e8ecf2;
+          --muted: #aeb8c6;
+          --line: #3a4352;
+          --accent: #3b6ceb;
+          --accent-text: #ffffff;
+          --link: #8fb1fb;
+          --focus: #8fb1fb;
+          --chip: #2c3442;
           --chip-text: #cdd9f5;
-          --chip-hover: #40475a;
-          --field: #22252d;
+          --chip-hover: #364052;
+          --field: #151a22;
+          --disabled: #7d8697;
+          --ok: #7ad9a4;
+          --danger: #ff9c9c;
           --shadow: none;
         }
+      }
+      @media (prefers-contrast: more) {
+        :root { --muted: #29303d; --line: #29303d; --accent: #213b88; --link: #213b88; --focus: #213b88; --chip-text: #13265a; }
+      }
+      @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+        :root { --bg: #000000; --card: #11151c; --field: #000000; --muted: #e8ecf2; --line: #ffffffb3; --accent: #2344ab; --link: #b9cefc; --focus: #ffffff; --chip-text: #ffffff; }
+      }
+
+      /* One visible keyboard focus ring for every control. */
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
       }
 
       * { box-sizing: border-box; }
@@ -52,7 +76,7 @@
         background: var(--bg);
         color: var(--text);
         font-family: system-ui, "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
-        font-size: 14px;
+        font-size: 0.875rem;
         line-height: 1.4;
       }
 
@@ -66,18 +90,18 @@
       header .titles { flex: 1 1 auto; min-width: 0; }
       header h1 {
         margin: 0;
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: 600;
       }
       header .sub {
         margin: 0;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 0.75rem;
       }
       #aag-lang {
         flex: 0 0 auto;
         font: inherit;
-        font-size: 12px;
+        font-size: 0.75rem;
         padding: 3px 6px;
         border: 1px solid var(--line);
         border-radius: 8px;
@@ -95,7 +119,7 @@
         margin-bottom: 10px;
       }
       .card-title {
-        font-size: 12.5px;
+        font-size: 0.78125rem;
         font-weight: 600;
         color: var(--muted);
         margin: 0 0 8px;
@@ -109,7 +133,7 @@
         flex: 1 1 0;
         min-width: 0;
         height: 36px;
-        font-size: 15px;
+        font-size: 0.9375rem;
         font-family: inherit;
         padding: 4px 8px;
         border: 1px solid var(--line);
@@ -117,9 +141,8 @@
         background: var(--field);
         color: var(--text);
       }
-      .pickers input:focus,
-      .freetext input:focus {
-        outline: 2px solid var(--accent);
+      .pickers input:focus-visible,
+      .freetext input:focus-visible {
         outline-offset: 1px;
         border-color: transparent;
       }
@@ -137,7 +160,7 @@
         background: var(--chip);
         color: var(--chip-text);
         font: inherit;
-        font-size: 12.5px;
+        font-size: 0.78125rem;
         padding: 5px 11px;
         cursor: pointer;
       }
@@ -145,7 +168,7 @@
 
       .freetext {
         margin-top: 8px;
-        font-size: 12px;
+        font-size: 0.75rem;
         color: var(--muted);
       }
       .freetext summary { cursor: pointer; }
@@ -153,10 +176,10 @@
         width: 100%;
         margin-top: 6px;
         direction: ltr;
-        text-align: left;
+        text-align: start;
         height: 30px;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 0.8125rem;
         padding: 3px 8px;
         border: 1px solid var(--line);
         border-radius: 8px;
@@ -173,10 +196,11 @@
         background: var(--accent);
         color: var(--accent-text);
         font: inherit;
-        font-size: 15px;
+        font-size: 0.9375rem;
         font-weight: 600;
         cursor: pointer;
       }
+      #sendScheduleButton:focus-visible { outline-color: var(--text); }
       #sendScheduleButton:hover { filter: brightness(1.07); }
       #sendScheduleButton:disabled {
         background: var(--line);
@@ -186,7 +210,7 @@
       }
       #sendScheduleButton div + div {
         font-weight: 400;
-        font-size: 12.5px;
+        font-size: 0.78125rem;
         opacity: 0.9;
       }
 
@@ -203,7 +227,7 @@
         background: var(--card);
         color: var(--text);
         font: inherit;
-        font-size: 13px;
+        font-size: 0.8125rem;
         cursor: pointer;
       }
       .secondary button:hover { background: var(--chip); }
@@ -217,7 +241,7 @@
       details.advanced > summary {
         cursor: pointer;
         padding: 9px 0;
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 600;
         color: var(--muted);
         list-style: none;
@@ -239,7 +263,7 @@
       }
       .adv-section:last-child { border-bottom: 0; }
       .adv-title {
-        font-size: 12.5px;
+        font-size: 0.78125rem;
         font-weight: 600;
         margin: 0 0 6px;
       }
@@ -261,7 +285,7 @@
       }
       input[type="time"], input[type="date"], input[type="number"], select, input[type="text"] {
         font-family: inherit;
-        font-size: 13px;
+        font-size: 0.8125rem;
         padding: 3px 6px;
         border: 1px solid var(--line);
         border-radius: 6px;
@@ -277,16 +301,16 @@
       #recurrence-spec > div { margin-top: 4px; }
       #showHideFunctionHelp {
         display: none;
-        font-size: 12px;
-        color: var(--accent);
+        font-size: 0.75rem;
+        color: var(--link);
         text-decoration: underline;
         cursor: pointer;
       }
       #funcHelpDiv {
         display: none;
         direction: ltr;
-        text-align: left;
-        font-size: 12px;
+        text-align: start;
+        font-size: 0.75rem;
         font-family: monospace;
         border: 1px solid var(--line);
         border-radius: 6px;
@@ -299,17 +323,17 @@
         justify-content: space-between;
         gap: 8px;
         padding: 8px 0 10px;
-        font-size: 12px;
+        font-size: 0.75rem;
       }
       .defaults input[type="button"] {
         background: none;
         border: 0;
         padding: 0;
-        color: var(--accent);
+        color: var(--link);
         text-decoration: underline;
         cursor: pointer;
         font: inherit;
-        font-size: 12px;
+        font-size: 0.75rem;
       }
       .success_icon { margin-inline-start: 4px; }
     </style>
@@ -331,8 +355,8 @@
     <section class="card" id="sendAtTimeDateDiv">
       <p class="card-title" data-i18n="whenToSend">מתי לשלוח</p>
       <div class="pickers">
-        <input id="send-date" type="date">
-        <input id="send-time" type="time">
+        <input id="send-date" type="date" data-i18n-aria="dateLabel" aria-label="Send date">
+        <input id="send-time" type="time" data-i18n-aria="timeLabel" aria-label="Send time">
       </div>
       <div class="chips" id="aag-chips">
         <button type="button" class="chip" data-minutes="15" data-i18n="chip15">בעוד 15 דק׳</button>
@@ -344,7 +368,7 @@
       </div>
       <details class="freetext" id="aag-freetext">
         <summary data-i18n="freetext">זמן בטקסט חופשי (באנגלית, למשל tomorrow at 9am)</summary>
-        <input id="send-datetime" type="text" dir="ltr">
+        <input id="send-datetime" type="text" dir="ltr" data-i18n-aria="freetextLabel" aria-label="Free-text time">
       </details>
     </section>
 
@@ -371,8 +395,8 @@
           <label><input type="radio" id="yearly" name="recur" value="yearly"> <span data-i18n="yearly">שנתי</span></label>
           <label id="function-recur-radio">
             <input type="radio" id="function" name="recur" value="function"> <span data-i18n="function">פונקציה</span>
-            <select id="recurFuncSelect"></select>
-            <div id="showHideFunctionHelp" data-i18n="funcHelp">(הסבר על הפונקציה)</div>
+            <select id="recurFuncSelect" data-i18n-aria="funcSelectLabel" aria-label="Function"></select>
+            <div id="showHideFunctionHelp" role="button" tabindex="0" data-i18n="funcHelp">(הסבר על הפונקציה)</div>
             <div id="funcHelpDiv"></div>
           </label>
         </div>
@@ -380,20 +404,20 @@
         <div id="recurrence-spec">
           <div id="recur-time-args-div">
             <span data-i18n="every">כל</span>
-            <input type="number" id="recur-multiplier" value="1" min="1">
+            <input type="number" id="recur-multiplier" value="1" min="1" data-i18n-aria="multiplierLabel" aria-label="Repeat every">
             <span id="recurperiod_plural">ימים</span>
           </div>
           <div id="monthly-options-div">
-            <input type="checkbox" id="recur-monthly-byweek">
+            <input type="checkbox" id="recur-monthly-byweek" data-i18n-aria="byweekLabel" aria-label="By weekday of the month">
             <span id="recur-monthly-byweek-options">
-              <select id="recur-monthly-byweek-week">
+              <select id="recur-monthly-byweek-week" data-i18n-aria="weekLabel" aria-label="Week of the month">
                 <option value="1" data-i18n="week1">הראשון</option>
                 <option value="2" data-i18n="week2">השני</option>
                 <option value="3" data-i18n="week3">השלישי</option>
                 <option value="4" data-i18n="week4">הרביעי</option>
                 <option value="5" data-i18n="week5">החמישי</option>
               </select>
-              <select id="recur-monthly-byweek-day">
+              <select id="recur-monthly-byweek-day" data-i18n-aria="dayLabel" aria-label="Day of the week">
                 <option value="0" data-i18n="onSun">ביום ראשון</option>
                 <option value="1" data-i18n="onMon">ביום שני</option>
                 <option value="2" data-i18n="onTue">ביום שלישי</option>
@@ -422,9 +446,9 @@
           <div class="inline">
             <label><input type="checkbox" id="sendbetween"> <span data-i18n="between">רק בין השעות</span></label>
             <span id="betweenDiv">
-              <input id="sendbetween-start" type="time" value="09:00">
+              <input id="sendbetween-start" type="time" value="09:00" data-i18n-aria="betweenStart" aria-label="From">
               –
-              <input id="sendbetween-end" type="time" value="17:00">
+              <input id="sendbetween-end" type="time" value="17:00" data-i18n-aria="betweenEnd" aria-label="To">
             </span>
           </div>
         </div>
@@ -448,8 +472,8 @@
           <div class="inline">
             <label><input type="checkbox" id="senduntil"> <span data-i18n="until">עד לתאריך</span></label>
             <span id="untilDiv">
-              <input id="senduntil-date" type="date">
-              <input id="senduntil-time" type="time" value="23:59">
+              <input id="senduntil-date" type="date" data-i18n-aria="untilDate" aria-label="Until date">
+              <input id="senduntil-time" type="time" value="23:59" data-i18n-aria="untilTime" aria-label="Until time">
             </span>
           </div>
         </div>

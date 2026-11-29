@@ -15,7 +15,7 @@ function stateSetter(enabled) {
     try {
       if (["SPAN", "DIV", "LABEL"].includes(element.tagName)) {
         // AAG: inherit the theme colour instead of forcing black (dark mode).
-        element.style.color = enabled ? "" : "#888888";
+        element.style.color = enabled ? "" : "var(--disabled)";
       }
       element.disabled = !enabled;
     } catch (ex) {
@@ -871,7 +871,8 @@ const SLPopup = {
     // timeout (1.5 sec). If is already displayed, then restart timeout.
     const checkmark = document.createElement("span");
     checkmark.textContent = String.fromCharCode(0x2714);
-    checkmark.style.color = color;
+    // AAG: theme colours (plain green/red read badly in dark mode).
+    checkmark.style.color = { green: "var(--ok)", red: "var(--danger)" }[color] || color;
     checkmark.className = "success_icon";
 
     const p = element.parentNode;
@@ -1040,6 +1041,13 @@ const SLPopup = {
     dom["showHideFunctionHelp"].addEventListener("click", () => {
       const currentState = dom["funcHelpDiv"].style.display === "block";
       dom["funcHelpDiv"].style.display = currentState ? "none" : "block";
+    });
+    // AAG: the help toggle is a role=button div, so Enter/Space open it too.
+    dom["showHideFunctionHelp"].addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        dom["showHideFunctionHelp"].click();
+      }
     });
 
     dom["save-defaults"].addEventListener("click", SLPopup.saveDefaults);

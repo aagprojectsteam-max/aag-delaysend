@@ -1,7 +1,7 @@
 // AAG DelaySend: the popup's own two-language dictionary (Hebrew / English)
 // with a user-selectable language, independent of Thunderbird's UI locale.
 // Elements opt in with data-i18n (textContent), data-i18n-value (value) or
-// data-i18n-title (title). The choice is stored in browser.storage.local
+// data-i18n-title (title) or data-i18n-aria (aria-label). The choice is stored in browser.storage.local
 // under "aagLang" and reused next time; the default is English.
 
 const AAGI18N = {
@@ -63,6 +63,18 @@ const AAGI18N = {
       saveDefaults: "שמור את הערכים כברירת מחדל",
       clearDefaults: "נקה ברירות מחדל",
       langTitle: "שפת החלון",
+      dateLabel: "תאריך השליחה",
+      timeLabel: "שעת השליחה",
+      freetextLabel: "זמן בטקסט חופשי",
+      funcSelectLabel: "פונקציה",
+      multiplierLabel: "חזרה כל",
+      byweekLabel: "לפי יום בשבוע בחודש",
+      weekLabel: "שבוע בחודש",
+      dayLabel: "יום בשבוע",
+      betweenStart: "משעה",
+      betweenEnd: "עד שעה",
+      untilDate: "תאריך הסיום",
+      untilTime: "שעת הסיום",
     },
     en: {
       subtitle: "Scheduled sending — the message waits in Drafts and goes out while Thunderbird is open",
@@ -119,6 +131,18 @@ const AAGI18N = {
       saveDefaults: "Save these values as defaults",
       clearDefaults: "Clear defaults",
       langTitle: "Window language",
+      dateLabel: "Send date",
+      timeLabel: "Send time",
+      freetextLabel: "Free-text time",
+      funcSelectLabel: "Function",
+      multiplierLabel: "Repeat every",
+      byweekLabel: "By weekday of the month",
+      weekLabel: "Week of the month",
+      dayLabel: "Day of the week",
+      betweenStart: "From",
+      betweenEnd: "To",
+      untilDate: "Until date",
+      untilTime: "Until time",
     },
   },
 
@@ -173,7 +197,7 @@ const AAGI18N = {
     document.documentElement.setAttribute("dir", rtl ? "rtl" : "ltr");
     document.documentElement.setAttribute("lang", AAGI18N.lang);
     document.body.style.direction = rtl ? "rtl" : "ltr";
-    document.body.style.textAlign = rtl ? "right" : "left";
+    document.body.style.textAlign = "start";
     for (const el of document.querySelectorAll("[data-i18n]")) {
       el.textContent = AAGI18N.t(el.dataset.i18n);
     }
@@ -182,6 +206,9 @@ const AAGI18N = {
     }
     for (const el of document.querySelectorAll("[data-i18n-title]")) {
       el.title = AAGI18N.t(el.dataset.i18nTitle);
+    }
+    for (const el of document.querySelectorAll("[data-i18n-aria]")) {
+      el.setAttribute("aria-label", AAGI18N.t(el.dataset.i18nAria));
     }
     const select = document.getElementById("aag-lang");
     if (select) {
