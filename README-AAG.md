@@ -42,7 +42,7 @@ and the add-on identity changed.
 ## Build
 
 ```bash
-cd /mnt/data/MyProjects/AAG-DelaySend && mkdir -p dist && zip -qr dist/aag-delaysend-10.7.8.3.xpi _locales experiments ui utils background.js manifest.json -x '*.tmp'
+cd /mnt/data/MyProjects/AAG-DelaySend && mkdir -p dist && zip -qr dist/aag-delaysend-10.7.8.4.xpi _locales experiments ui utils background.js manifest.json -x '*.tmp'
 ```
 
 Checks before building: `node --check ui/popup.js`, and every

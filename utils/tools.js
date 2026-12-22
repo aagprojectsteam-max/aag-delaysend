@@ -1339,7 +1339,11 @@ var SLTools = {
       return "";
     }
     let recurText = "";
-    let typeCap = recur.type.charAt(0).toUpperCase() + recur.type.slice(1);
+    // The locale key for "yearly" is recurAnnuallyLabel.
+    let typeCap =
+      recur.type === "yearly"
+        ? "Annually"
+        : recur.type.charAt(0).toUpperCase() + recur.type.slice(1);
     if (recur.type === "function") {
       // Almost certainly doesn't work for all languages. Need a new translation
       // for "recur according to function $1"
