@@ -134,6 +134,13 @@ function aagHebrewRelative(scheduleText, sendAt) {
   if (!sendAt || !sendAt.getTime) {
     return scheduleText;
   }
+  // The prefix comes from Thunderbird's locale; use the window's language.
+  const prefix = SLTools.i18n.getMessage("sendAtLabel");
+  if (prefix && scheduleText.startsWith(prefix)) {
+    scheduleText =
+      AAGI18N.strings[AAGI18N.lang].sendAtPrefix +
+      scheduleText.slice(prefix.length);
+  }
   return scheduleText.replace(
     /^([^\n]*?)\s*\([^()\n]*\)/,
     (match, head) => `${head} (${aagRelative(sendAt)})`,

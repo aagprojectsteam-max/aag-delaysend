@@ -5,7 +5,7 @@
 
   "description": "Scheduled sending with a clean Hebrew RTL window. AAG fork of Send Later (Extended-Thunder/send-later, MPL-2.0).",
 
-  "version": "10.7.8.3",
+  "version": "10.7.8.4",
 
   "homepage_url": "https://github.com/Extended-Thunder/send-later/",
 
@@ -76,15 +76,15 @@
   "commands": {
     "send-later-shortcut-1": {
       "suggested_key": { "default": "Ctrl+Alt+1" },
-      "description": "Execute Send Later's shortcut 1"
+      "description": "Execute DelaySend shortcut 1"
     },
     "send-later-shortcut-2": {
       "suggested_key": { "default": "Ctrl+Alt+2" },
-      "description": "Execute Send Later's shortcut 2"
+      "description": "Execute DelaySend shortcut 2"
     },
     "send-later-shortcut-3": {
       "suggested_key": { "default": "Ctrl+Alt+3" },
-      "description": "Execute Send Later's shortcut 3"
+      "description": "Execute DelaySend shortcut 3"
     }
   },
 

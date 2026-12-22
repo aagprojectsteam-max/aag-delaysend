@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Send Later",
+    "message": "AAG DelaySend",
     "description": "The name of the add-on, displayed in various places."
   },
   "extensionDescription": {
-    "message": "True “Send Later” functionality to schedule the time for sending an email.",
+    "message": "True “AAG DelaySend” functionality to schedule the time for sending an email.",
     "description": "A short description of the add-on."
   },
   "advancedOptionsTitle": {
@@ -172,11 +172,11 @@
     "description": ""
   },
   "sendButtonPrefLabel": {
-    "message": "“Send” does “Send Later”",
+    "message": "“Send” does “AAG DelaySend”",
     "description": ""
   },
   "sendButtonPrefTooltip": {
-    "message": "Make the “Send” command (either the button or typing Ctrl-Enter) act the same as “Send Later”",
+    "message": "Make the “Send” command (either the button or typing Ctrl-Enter) act the same as “AAG DelaySend”",
     "description": ""
   },
   "whitelistPrefTooltip": {
@@ -196,7 +196,7 @@
     "description": ""
   },
   "sendDelayPrefTooltip": {
-    "message": "Delay all messages sent with the “Send” command (either the button or typing Ctrl-Enter) by the specified number of minutes by scheduling them with Send Later",
+    "message": "Delay all messages sent with the “Send” command (either the button or typing Ctrl-Enter) by the specified number of minutes by scheduling them with AAG DelaySend",
     "description": ""
   },
   "sendSundayLabel": {
@@ -232,7 +232,7 @@
     "description": ""
   },
   "sendNowTooltip": {
-    "message": "Send the message immediately, bypassing “Send Later”",
+    "message": "Send the message immediately, bypassing “AAG DelaySend”",
     "description": ""
   },
   "sendOnlyOnLabel": {
@@ -244,19 +244,19 @@
     "description": ""
   },
   "sendUnsentMessagesPrefTooltip": {
-    "message": "If you unset this option, then Send Later will not fully deliver messages, but instead will just put them in your Outbox when they are scheduled for delivery. Unset this option, for example, if you use some other extension, e.g., BlunderDelay, to periodically send messages from your Outbox. Note that when this option is set, then whenever Send Later delivers a message, ALL messages in your Outbox will be delivered.",
+    "message": "If you unset this option, then AAG DelaySend will not fully deliver messages, but instead will just put them in your Outbox when they are scheduled for delivery. Unset this option, for example, if you use some other extension, e.g., BlunderDelay, to periodically send messages from your Outbox. Note that when this option is set, then whenever AAG DelaySend delivers a message, ALL messages in your Outbox will be delivered.",
     "description": ""
   },
   "showColumnPrefLabel": {
-    "message": "Show Send Later Column",
+    "message": "Show AAG DelaySend Column",
     "description": ""
   },
   "showColumnPrefTooltip": {
-    "message": "Whether to show the “Send Later” column when viewing draft folders",
+    "message": "Whether to show the “AAG DelaySend” column when viewing draft folders",
     "description": ""
   },
   "showHeaderPrefLabel": {
-    "message": "Show Send Later Header",
+    "message": "Show AAG DelaySend Header",
     "description": ""
   },
   "showHeaderPrefTooltip": {
@@ -340,11 +340,11 @@
     "description": ""
   },
   "sendlater3header.label": {
-    "message": "Send Later",
+    "message": "AAG DelaySend",
     "description": "This string is used in several places: (1) it is the header of the column in the message list that shows the send times for scheduled messages, when that header is available and enabled; (2) it is the label for the Send Later button in the toolbar of the main Thunderbird window; (3) it is the label displayed next to the scheduled send time in the message header displayed in the message preview pane. Typically this string is the same as the 'extensionName' string, but it may be better for it to have a shorter value in a language for which the extension name is particularly long."
   },
   "prefwindow.title": {
-    "message": "Send Later preferences",
+    "message": "AAG DelaySend preferences",
     "description": ""
   },
   "quickoptionname.label": {
@@ -380,7 +380,7 @@
     "description": "Subtitle of the 'Advanced' section in the options where the user can mark which accounts Send Later should pay attention to."
   },
   "activeAccountsOptionsText": {
-    "message": "The accounts you uncheck in this section are ignored by Send Later: they aren't checked for scheduled drafts, and any scheduled drafts in them are not delivered. Newly created accounts are active by default, and if you schedule a new message in an inactive account it is reactivated automatically. You should deactivate any account that Thunderbird cannot log into, e.g., because your login is deactivated or the server is currently down.",
+    "message": "The accounts you uncheck in this section are ignored by AAG DelaySend: they aren't checked for scheduled drafts, and any scheduled drafts in them are not delivered. Newly created accounts are active by default, and if you schedule a new message in an inactive account it is reactivated automatically. You should deactivate any account that Thunderbird cannot log into, e.g., because your login is deactivated or the server is currently down.",
     "description": "This explanation appears below activeAccountsOptionsTitle and above the list of accounts"
   },
   "advancededitor.title": {
@@ -404,7 +404,7 @@
     "description": ""
   },
   "windowtitle": {
-    "message": "Send Later Dynamic Function Editor",
+    "message": "AAG DelaySend Dynamic Function Editor",
     "description": ""
   },
   "selectfunction": {
@@ -464,7 +464,7 @@
     "description": ""
   },
   "inputtimetip": {
-    "message": "You can enter dates and times here in any format that the Send Later dialog understands.",
+    "message": "You can enter dates and times here in any format that the AAG DelaySend dialog understands.",
     "description": ""
   },
   "inputtimeplaceholder": {
@@ -524,26 +524,26 @@
     "description": ""
   },
   "SendingUnsentError": {
-    "message": "Send Later: Error sending unsent messages. Your Outbox may be corrupt, and your scheduled messages may not have been sent. See https://extended-thunder.github.io/send-later/#corrupt-outbox.",
+    "message": "AAG DelaySend: Error sending unsent messages. Your Outbox may be corrupt, and your scheduled messages may not have been sent. See https://extended-thunder.github.io/send-later/#corrupt-outbox.",
     "description": ""
   },
   "CopyUnsentError": {
-    "message": "Send Later: Error copying scheduled message to Outbox for delivery (code $1). Send Later has been disabled! See https://extended-thunder.github.io/send-later/#outbox-copy-failure.",
+    "message": "AAG DelaySend: Error copying scheduled message to Outbox for delivery (code $1). AAG DelaySend has been disabled! See https://extended-thunder.github.io/send-later/#outbox-copy-failure.",
     "description": ""
   },
   "CopyRecurError": {
-    "message": "Send Later: Error copying recurring message into Drafts folder (code $1). Send Later has been disabled! See https://extended-thunder.github.io/send-later/#drafts-copy-failure.",
+    "message": "AAG DelaySend: Error copying recurring message into Drafts folder (code $1). AAG DelaySend has been disabled! See https://extended-thunder.github.io/send-later/#drafts-copy-failure.",
     "description": ""
   },
   "CorruptFolderError": {
-    "message": "Send Later: Folder $1 may be corrupt. Please open its properties and repair it. See https://extended-thunder.github.io/send-later/#corrupt-drafts-error.",
+    "message": "AAG DelaySend: Folder $1 may be corrupt. Please open its properties and repair it. See https://extended-thunder.github.io/send-later/#corrupt-drafts-error.",
     "description": ""
   },
   "CorruptFolderErrorDetails": {
-    "message": "Specifically, it appears that message “$1” $2 has been sent before, but still exists in the Drafts folder. This may or may not be indicative of a more serious problem. You might simply try deleting (or re-scheduling) the message in question.\n\nSend Later will skip this message, but continue processing your other scheduled draft messages when you close this alert."
+    "message": "Specifically, it appears that message “$1” $2 has been sent before, but still exists in the Drafts folder. This may or may not be indicative of a more serious problem. You might simply try deleting (or re-scheduling) the message in question.\n\nAAG DelaySend will skip this message, but continue processing your other scheduled draft messages when you close this alert."
   },
   "MessageResendError": {
-    "message": "Send Later: Attempt to resend already sent message?! Your Outbox or Drafts folder $1 is probably corrupt. Please repair them as described at https://extended-thunder.github.io/send-later/#corrupt-outbox.",
+    "message": "AAG DelaySend: Attempt to resend already sent message?! Your Outbox or Drafts folder $1 is probably corrupt. Please repair them as described at https://extended-thunder.github.io/send-later/#corrupt-outbox.",
     "description": ""
   },
   "single_minute": {
@@ -675,7 +675,7 @@
     "description": ""
   },
   "draftSaveWarning": {
-    "message": "WARNING: To prevent the message from being delivered by Send Later while you are editing it, its scheduled send time has been canceled. Please reschedule the message when you are done editing it.",
+    "message": "WARNING: To prevent the message from being delivered by AAG DelaySend while you are editing it, its scheduled send time has been canceled. Please reschedule the message when you are done editing it.",
     "description": ""
   },
   "AreYouSure": {
@@ -722,11 +722,11 @@
     "description": "In preferences tab, preceded by a checkbox"
   },
   "ScheduledMessagesWarningQuitRequested": {
-    "message": "There are messages scheduled to be sent. Send Later can only send messages when $1 is running. Are you sure you want to exit?",
+    "message": "There are messages scheduled to be sent. AAG DelaySend can only send messages when $1 is running. Are you sure you want to exit?",
     "description": "$1 is replaced with the localized name for Thunderbird"
   },
   "ScheduledMessagesWarningQuit": {
-    "message": "Send Later can only send messages when $1 is running. Please remember to restart it before your messages are scheduled to be sent!",
+    "message": "AAG DelaySend can only send messages when $1 is running. Please remember to restart it before your messages are scheduled to be sent!",
     "description": "$1 is replaced with the localized name for Thunderbird"
   },
   "IncompatibleEncryptionTitle": {
@@ -818,7 +818,7 @@
     "description": "This is an updated version of the BlockedLateMessage string which is intended to replace it. I've left the old string in the database for the time being so translators can use it as a reference / starting point. The 3rd placeholder in THIS string is a number and the fourth is a unit such as 'minutes', 'days', etc. It will be singular if the number is 1 or plural otherwise. The unit is pulled from single_day etc. or plural_daily etc."
   },
   "EditorReadMeCode": {
-    "message": "// Welcome to the Send Later function editor!\n//\n// The editor allows you to create JavaScript functions implementing complex\n// message scheduling logic which can be associated with shortcut buttons or\n// selected in the Send Later dialog.\n//\n// As you can see above, when a scheduling function is called, it will be given\n// three arguments:\n// * \"specname\" is needed if you want this function to recur (see below)\n// * \"prev\" is the previous scheduled send time, if this is a recurring\n//   invocation\n// * \"args\" is the extra arguments returned by the previous invocation if this\n//   is a recurring invocation\n//\n// Your code needs to set the variables \"next\", \"nextspec\", and\n// \"nextargs\" as follows:\n//\n// * \"next\" is either the number of minutes in the future or a Date object\n//   indicating when the message should be sent.\n// * \"nextspec\" is a recurrence specification if this is intended to be a\n//   recurring message (see\n//   https://extended-thunder.github.io/send-later/#dynamic-recurrence). If you don't set\n//   this, then the message will only be sent once. Note: if you want your\n//   function to be called again for recurrence, do:\n//     nextspec = \"function \" + specname;\n// * \"nextargs\" is an array of arguments you want to be passed into the next\n//   invocation of the function as \"args\".\n//\n// While you are working on your function, you can test it by filling in values\n// for \"prev\" and \"args\" in the Text boxes below and then clicking \"Execute\" to\n// execute the function and see the results.\n//\n// There are two pre-configured sample functions, \"BusinessHours\" and\n// \"DaysInARow\", which you can look at and play with to learn more.\n//\n// This \"ReadMeFirst\" function just causes the message to be sent around now,\n// via the following line.\nnext = new Date();",
+    "message": "// Welcome to the AAG DelaySend function editor!\n//\n// The editor allows you to create JavaScript functions implementing complex\n// message scheduling logic which can be associated with shortcut buttons or\n// selected in the AAG DelaySend dialog.\n//\n// As you can see above, when a scheduling function is called, it will be given\n// three arguments:\n// * \"specname\" is needed if you want this function to recur (see below)\n// * \"prev\" is the previous scheduled send time, if this is a recurring\n//   invocation\n// * \"args\" is the extra arguments returned by the previous invocation if this\n//   is a recurring invocation\n//\n// Your code needs to set the variables \"next\", \"nextspec\", and\n// \"nextargs\" as follows:\n//\n// * \"next\" is either the number of minutes in the future or a Date object\n//   indicating when the message should be sent.\n// * \"nextspec\" is a recurrence specification if this is intended to be a\n//   recurring message (see\n//   https://extended-thunder.github.io/send-later/#dynamic-recurrence). If you don't set\n//   this, then the message will only be sent once. Note: if you want your\n//   function to be called again for recurrence, do:\n//     nextspec = \"function \" + specname;\n// * \"nextargs\" is an array of arguments you want to be passed into the next\n//   invocation of the function as \"args\".\n//\n// While you are working on your function, you can test it by filling in values\n// for \"prev\" and \"args\" in the Text boxes below and then clicking \"Execute\" to\n// execute the function and see the results.\n//\n// There are two pre-configured sample functions, \"BusinessHours\" and\n// \"DaysInARow\", which you can look at and play with to learn more.\n//\n// This \"ReadMeFirst\" function just causes the message to be sent around now,\n// via the following line.\nnext = new Date();",
     "description": "This is the \"README\" text that appears in the dynamic function editor. The English text in the comments should be translated, but the variable and function names should be left in English."
   },
   "EditorReadMeHelp": {
@@ -890,7 +890,7 @@
     "description": ""
   },
   "SLJFilterLabel": {
-    "message": "Send Later JSON Files",
+    "message": "AAG DelaySend JSON Files",
     "description": ""
   },
   "FunctionErrorTitle": {
@@ -1070,7 +1070,7 @@
     "description": "Message in main window pop-up when there are no scheduled messages"
   },
   "internalLogTitle": {
-    "message": "Send Later Internal Log",
+    "message": "AAG DelaySend Internal Log",
     "description": "Title of the tab where the Send Later internal log is displayed when the user requests it"
   },
   "internalLogLevelLabel": {
