@@ -17,7 +17,8 @@ global.SLTests = {
         continue;
       }
 
-      await Promise.resolve(func.apply(null, args))
+      await Promise.resolve()
+        .then(() => func.apply(null, args))
         .then((result) => {
           if (result === true) {
             console.info(`+ TEST ${name} PASS`);
@@ -35,6 +36,7 @@ global.SLTests = {
           n_fail += 1;
         });
     }
+    SLTests.failed = n_fail;
     if (n_fail === 0) {
       console.info(`\n  All ${n_pass} tests are passing!\n`);
     } else {
@@ -139,4 +141,10 @@ for (let i = 0; i < testPaths.length; i++) {
   tests.init();
 }
 
-SLTests.RunTests().catch(console.error);
+// Exit explicitly: tools.js leaves timers pending, which kept node alive.
+SLTests.RunTests()
+  .then(() => process.exit(SLTests.failed ? 1 : 0))
+  .catch((ex) => {
+    console.error(ex);
+    process.exit(1);
+  });

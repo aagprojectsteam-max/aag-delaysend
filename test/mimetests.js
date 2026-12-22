@@ -171,17 +171,17 @@ exports.init = function () {
         }
       }
 
-      result = SLTools.appendHeader(
+      result = appendHeader(
         result,
         hdrstring,
         "RANDOM INTERMEDIATE VALUE 1",
       );
-      result = SLTools.appendHeader(
+      result = appendHeader(
         result,
         hdrstring,
         "RANDOM INTERMEDIATE VALUE 2",
       );
-      result = SLTools.appendHeader(
+      result = appendHeader(
         result,
         hdrstring,
         "RANDOM INTERMEDIATE VALUE 3",

@@ -2362,6 +2362,7 @@ if (typeof browser === "undefined" && typeof require !== "undefined") {
   var browser = {
     storage: {
       local: {
+        onChanged: { addListener() {} },
         async get(key) {
           if (typeof key === "string") {
             const keyobj = {};
@@ -2390,7 +2391,9 @@ if (typeof browser === "undefined" && typeof require !== "undefined") {
       sendMessage(...args) {
         console.debug("Sent message to background script", args);
       },
+      onMessage: { addListener() {} },
     },
+    tabs: { onRemoved: { addListener() {} } },
     SL3U: {
       async getLegacyPref(name, dtype, def) {
         return null;
@@ -2408,8 +2411,9 @@ if (typeof browser === "undefined" && typeof require !== "undefined") {
       filePath = path.join(__dirname, "..", "_locales", "en", "messages.json");
     const contents = fs.readFileSync(filePath, { encoding: "utf-8" });
     global.localeMessages = JSON.parse(contents);
-    global.SLStatic = SLStatic;
+    global.SLTools = SLTools;
     global.browser = browser;
+    global.messenger = browser;
   } else {
     // We're in a non-addon browser environment (functional tests)
     fetch("/_locales/en/messages.json")
